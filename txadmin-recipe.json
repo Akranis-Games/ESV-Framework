@@ -1,0 +1,262 @@
+{
+  "name": "ESV - Modern ESX Variant",
+  "version": "1.0.0",
+  "author": "ESV Development Team",
+  "description": "Eine moderne, vollständig selbst entwickelte ESX-Variante für FiveM mit über 100 Modulen",
+  "type": "framework",
+  "resources": {
+    "start": [
+      "ox_lib",
+      "oxmysql",
+      "esv-core",
+      "esv-ui",
+      "esv-inventory",
+      "esv-jobs",
+      "esv-vehicles",
+      "esv-shops",
+      "esv-bank",
+      "esv-housing",
+      "esv-phone",
+      "esv-clothing",
+      "esv-identity",
+      "esv-admin",
+      "esv-job-police",
+      "esv-job-ambulance",
+      "esv-job-mechanic",
+      "esv-job-taxi",
+      "esv-job-trucker",
+      "esv-job-fisherman",
+      "esv-job-miner",
+      "esv-job-farmer",
+      "esv-job-reporter",
+      "esv-job-lawyer",
+      "esv-job-realestate",
+      "esv-job-banker",
+      "esv-job-restaurant",
+      "esv-job-delivery",
+      "esv-job-garbage",
+      "esv-vehiclelock",
+      "esv-vehiclekeys",
+      "esv-fuel",
+      "esv-impound",
+      "esv-rental",
+      "esv-vehiclemenu",
+      "esv-speedlimiter",
+      "esv-cruisecontrol",
+      "esv-supermarket",
+      "esv-weaponshop",
+      "esv-clothingshop",
+      "esv-jewelry",
+      "esv-barbershop",
+      "esv-tattooshop",
+      "esv-pharmacy",
+      "esv-hardware",
+      "esv-electronics",
+      "esv-pawnshop",
+      "esv-blackmarket",
+      "esv-crafting",
+      "esv-housing-interior",
+      "esv-housing-storage",
+      "esv-housing-garage",
+      "esv-housing-wardrobe",
+      "esv-housing-keys",
+      "esv-housing-bills",
+      "esv-phone-contacts",
+      "esv-phone-messages",
+      "esv-phone-calls",
+      "esv-phone-apps",
+      "esv-phone-camera",
+      "esv-phone-banking",
+      "esv-radio",
+      "esv-twitter",
+      "esv-atm",
+      "esv-bank-accounts",
+      "esv-bank-transfers",
+      "esv-bank-loans",
+      "esv-bank-cards",
+      "esv-character-creation",
+      "esv-skin",
+      "esv-face",
+      "esv-hair",
+      "esv-accessories",
+      "esv-outfits",
+      "esv-gender",
+      "esv-admin-menu",
+      "esv-admin-teleport",
+      "esv-admin-noclip",
+      "esv-admin-vehicles",
+      "esv-admin-players",
+      "esv-admin-items",
+      "esv-admin-weather",
+      "esv-admin-time",
+      "esv-police-arrest",
+      "esv-police-jail",
+      "esv-police-impound",
+      "esv-court",
+      "esv-drugs",
+      "esv-robbery",
+      "esv-heist",
+      "esv-gang",
+      "esv-illegal-shop",
+      "esv-wanted",
+      "esv-weather",
+      "esv-time",
+      "esv-death",
+      "esv-hospital",
+      "esv-billing",
+      "esv-society",
+      "esv-bossmenu",
+      "esv-garage",
+      "esv-trunk",
+      "esv-glovebox",
+      "esv-seatbelt"
+    ]
+  },
+  "dependencies": [
+    {
+      "name": "ox_lib",
+      "type": "resource",
+      "source": "https://github.com/overextended/ox_lib",
+      "required": true
+    },
+    {
+      "name": "oxmysql",
+      "type": "resource",
+      "source": "https://github.com/overextended/oxmysql",
+      "required": true
+    }
+  ],
+  "setup": [
+    {
+      "type": "file",
+      "source": "server.cfg",
+      "target": "server.cfg",
+      "action": "merge",
+      "description": "Fügt ESV Ressourcen zur server.cfg hinzu"
+    },
+    {
+      "type": "config",
+      "file": "resources/[core]/esv-core/shared/config.lua",
+      "description": "Konfiguriere Datenbank-Verbindung"
+    }
+  ],
+  "config": {
+    "database": {
+      "type": "choice",
+      "label": "Datenbank-Typ",
+      "description": "Wähle zwischen MariaDB oder SQLite",
+      "options": [
+        {
+          "value": "mariadb",
+          "label": "MariaDB 12.X"
+        },
+        {
+          "value": "sqlite",
+          "label": "SQLite"
+        }
+      ],
+      "default": "mariadb"
+    },
+    "mysql_host": {
+      "type": "text",
+      "label": "MySQL Host",
+      "description": "MySQL/MariaDB Host-Adresse",
+      "default": "localhost",
+      "required": true,
+      "showIf": {
+        "database": "mariadb"
+      }
+    },
+    "mysql_user": {
+      "type": "text",
+      "label": "MySQL Benutzer",
+      "description": "MySQL/MariaDB Benutzername",
+      "default": "root",
+      "required": true,
+      "showIf": {
+        "database": "mariadb"
+      }
+    },
+    "mysql_password": {
+      "type": "password",
+      "label": "MySQL Passwort",
+      "description": "MySQL/MariaDB Passwort",
+      "required": true,
+      "showIf": {
+        "database": "mariadb"
+      }
+    },
+    "mysql_database": {
+      "type": "text",
+      "label": "MySQL Datenbank",
+      "description": "MySQL/MariaDB Datenbankname",
+      "default": "esv",
+      "required": true,
+      "showIf": {
+        "database": "mariadb"
+      }
+    },
+    "locale": {
+      "type": "choice",
+      "label": "Sprache",
+      "description": "Framework-Sprache",
+      "options": [
+        {
+          "value": "de",
+          "label": "Deutsch"
+        },
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ],
+      "default": "de"
+    },
+    "identifier": {
+      "type": "choice",
+      "label": "Identifier-Typ",
+      "description": "Welcher Identifier soll verwendet werden?",
+      "options": [
+        {
+          "value": "license",
+          "label": "License"
+        },
+        {
+          "value": "steam",
+          "label": "Steam"
+        },
+        {
+          "value": "discord",
+          "label": "Discord"
+        }
+      ],
+      "default": "license"
+    }
+  },
+  "postInstall": [
+    {
+      "type": "info",
+      "message": "ESV Framework wurde erfolgreich installiert!",
+      "description": "Bitte konfiguriere die Datenbank-Verbindung in resources/[core]/esv-core/shared/config.lua"
+    },
+    {
+      "type": "info",
+      "message": "Datenbank-Migrationen werden beim ersten Start automatisch ausgeführt",
+      "description": "Stelle sicher, dass die Datenbank-Verbindung korrekt ist"
+    },
+    {
+      "type": "info",
+      "message": "UI-Framework Build erforderlich",
+      "description": "Führe 'npm install && npm run build' in resources/[core]/esv-ui/html aus"
+    }
+  ],
+  "metadata": {
+    "tags": ["framework", "esx", "roleplay", "modern", "german"],
+    "category": "Framework",
+    "compatibility": {
+      "fivem": ">=1.0.0",
+      "server": ">=1.0.0"
+    }
+  }
+}
+

@@ -1,0 +1,36 @@
+.esv-app {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.esv-container {
+  background: var(--bg-primary);
+  border: 2px solid var(--border-neon-cyan);
+  padding: 30px;
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.esv-button {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-neon-cyan);
+  color: var(--text-primary);
+  padding: 12px 24px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-top: 20px;
+  width: 100%;
+}
+
+.esv-button:hover {
+  background: var(--bg-tertiary);
+}
+
+

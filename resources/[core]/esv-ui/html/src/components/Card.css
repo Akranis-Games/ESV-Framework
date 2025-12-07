@@ -1,0 +1,18 @@
+.esv-card {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-neon-green);
+  padding: 15px;
+  margin: 10px 0;
+}
+
+.esv-card-title {
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.esv-card-content {
+  color: var(--text-secondary);
+}
+
+

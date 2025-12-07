@@ -1,0 +1,27 @@
+.esv-button {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-neon-cyan);
+  color: var(--text-primary);
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: none;
+}
+
+.esv-button:hover {
+  background: var(--bg-tertiary);
+}
+
+.esv-button-primary {
+  border-color: var(--border-neon-cyan);
+}
+
+.esv-button-secondary {
+  border-color: var(--border-neon-magenta);
+}
+
+.esv-button-success {
+  border-color: var(--border-neon-green);
+}
+
+

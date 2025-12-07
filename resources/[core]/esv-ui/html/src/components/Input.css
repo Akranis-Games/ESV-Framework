@@ -1,0 +1,30 @@
+.esv-input-group {
+  margin-bottom: 15px;
+}
+
+.esv-label {
+  display: block;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.esv-input {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-neon-cyan);
+  color: var(--text-primary);
+  padding: 10px;
+  font-size: 14px;
+}
+
+.esv-input:focus {
+  outline: none;
+  border-color: var(--border-neon-magenta);
+}
+
+.esv-input::placeholder {
+  color: var(--text-muted);
+}
+
+

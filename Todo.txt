@@ -1,0 +1,10 @@
+ESV eine Moderne Variante von ESX 
+
+Erstelle einen Modernen ESV ESX Roleplay Gamemode
+
+Wichtiges:
+
+MariaDB 12.X oder sql Light
+Moderne UIs kein Klassischen Style Farben schwartz / grau mit neon border ohne effekte
+
+Module 90+ lonnen es werden alle selbst erstellt

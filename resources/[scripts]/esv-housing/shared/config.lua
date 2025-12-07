@@ -1,0 +1,7 @@
+Config = {}
+
+Config.Housing = {
+    properties = {}
+}
+
+
